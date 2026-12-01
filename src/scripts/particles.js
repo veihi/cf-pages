@@ -36,7 +36,7 @@ export function startParticles(canvas) {
     void main(){
       float d=length(gl_PointCoord-.5);
       if(d>.5)discard;
-      vec3 color=mix(vec3(.64,.73,.48),vec3(.85,1.,.49),vSeed);
+      vec3 color=mix(vec3(.23,.42,.26),vec3(.46,.61,.41),vSeed);
       gl_FragColor=vec4(color,vAlpha*(1.-smoothstep(.1,.5,d)));
     }`;
   const compile = (type, source) => {
@@ -66,7 +66,7 @@ export function startParticles(canvas) {
   gl.enableVertexAttribArray(sample); gl.vertexAttribPointer(sample, 1, gl.FLOAT, false, 16, 12);
   const time = gl.getUniformLocation(program, 'uTime'), aspect = gl.getUniformLocation(program, 'uAspect');
   const pointer = gl.getUniformLocation(program, 'uPointer'), pixelRatio = gl.getUniformLocation(program, 'uDpr');
-  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   let raf = 0, visible = true, disposed = false, last = 0, elapsed = 0;
   let targetX = 0, targetY = 0, x = 0, y = 0;
   function resize() {
