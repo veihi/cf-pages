@@ -31,12 +31,12 @@ const player = fs.readFileSync('_includes/music-player.html', 'utf8')
   <body>
     <a href="#swup" class="skip-link">跳到正文</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label={site.title + '，首页'}>veihi<span class="wordmark-dot">.</span><span class="wordmark-sub">独立数字档案</span></a>
+      <a class="wordmark" href="/" aria-label={site.title + '，首页'}>VeiHi<span class="wordmark-dot">.</span><span class="wordmark-sub">独立数字档案</span></a>
       <nav aria-label="主导航"><a href="/">取件箱</a><a href="/archive.html#archive">文章档案</a><a class="nav-contact" data-contact-email href={`mailto:${site.email}`}>聊聊合作 <i aria-hidden="true">↗</i></a></nav>
     </header>
     <main id="swup"><slot /></main>
     <footer class="site-footer">
-      <div class="footer-top"><a href="/" class="footer-wordmark">veihi<span>.</span></a><p>保持好奇。持续记录。<br /><span>THANKS FOR STOPPING BY.</span></p><a class="back-top" href="#top" aria-label="回到顶部">↑</a></div>
+      <div class="footer-top"><a href="/" class="footer-wordmark">VeiHi<span>.</span></a><p>保持好奇。持续记录。<br /><span>THANKS FOR STOPPING BY.</span></p><a class="back-top" href="#top" aria-label="回到顶部">↑</a></div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} {site.title}</span><div>{socialLinks.map(link => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}<a data-contact-email data-contact-display href={`mailto:${site.email}`}>{site.email}</a></div><span>独立构建 · 持续更新</span></div>
     </footer>
     <Fragment set:html={player} />

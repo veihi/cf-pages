@@ -1,6 +1,6 @@
 .parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(44px,7vw,100px) 0}
-.parcel-heading h1{font-size:clamp(42px,8vw,86px);letter-spacing:-.06em;line-height:1.15;margin:0}
-.parcel-heading h1 span{color:var(--accent)}
+.parcel-heading h1{font-size:clamp(30px,5.6vw,68px);letter-spacing:-.06em;line-height:1.15;margin:0}
+.parcel-heading h1 em{color:var(--accent);font-style:normal;white-space:nowrap}
 .parcel-heading p{color:#b6bcae;margin:20px 0 36px}
 .parcel-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .parcel-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,32px)}
