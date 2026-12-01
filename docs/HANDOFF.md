@@ -1,5 +1,13 @@
 # 博客维护交接（Codex / ChatGPT）
 
+## 临时取件箱
+
+Astro 首页提供文本与附件的存入和取出。原博客在 `/archive.html`，文章旧地址保持有效。Pages Functions 只处理 `/api/parcel`，通过 `PARCELS` 绑定访问私有 R2 桶。
+
+本地使用 `npm run build`，再运行 `npx wrangler pages dev dist --r2=PARCELS`。生产在 Pages 项目的 Bindings 中绑定单独的私有 R2 桶，变量名为 `PARCELS`。发布前为桶的 `parcel/` 前缀设置一天后删除的生命周期规则，并为 API 配置请求限速。应用在 24 小时后立即拒绝取件，桶里的实际删除由 R2 后台执行。
+
+每份最多 1 MiB 文本、5 个文件，单文件最多 10 MiB，文本和附件合计最多 20 MiB。分享码使用 128 位随机数，通过 URL 片段分享，查询和下载均用 POST。R2 中使用取件码的哈希作为存储键。凭码可读，不提供端到端加密。
+
 ## 当前生产版本：Astro（2026-11-23）
 
 PR #16 已合并并通过 Cloudflare Pages 生产部署（代码提交 `e5cd950`）。当前使用 Astro 7 静态网站，设计为近黑色 + 黄绿色、中文大标题、WebGL 粒子环、文章分类筛选和独立合作入口。原 Pages 项目和域名不变，构建命令已切换为 `npm run build`、输出 `dist`，Node 版本由 `.node-version` 指定；详细步骤见根目录 `README.md`。
