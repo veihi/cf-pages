@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { posts, site, music } from '../src/lib/content.js';
 
-const html = fs.readFileSync('dist/index.html', 'utf8');
+const home = fs.readFileSync('dist/index.html', 'utf8');
+const html = fs.readFileSync('dist/archive.html', 'utf8');
+assert.ok(home.includes('data-deposit') && home.includes('data-pickup'));
+assert.deepEqual(JSON.parse(fs.readFileSync('dist/_routes.json', 'utf8')).include, ['/api/parcel']);
 assert.ok(html.includes(site.title));
 assert.ok(html.includes('particle-canvas'));
 assert.ok(posts.length > 0);

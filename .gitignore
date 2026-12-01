@@ -4,3 +4,4 @@ dist/
 .jekyll-cache/
 _site/
 .preview/
+.wrangler/

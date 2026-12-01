@@ -1,0 +1,27 @@
+.parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(44px,7vw,100px) 0}
+.parcel-heading h1{font-size:clamp(42px,8vw,86px);letter-spacing:-.06em;line-height:1.15;margin:0}
+.parcel-heading h1 span{color:var(--accent)}
+.parcel-heading p{color:#b6bcae;margin:20px 0 36px}
+.parcel-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.parcel-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,32px)}
+.parcel-panel h2{margin:0 0 22px;font-size:26px}
+.parcel-panel form,.parcel-output,.parcel-output label,.parcel-panel label{display:block}
+.parcel-panel form{display:grid;gap:12px}
+.parcel-panel label{font-size:14px;font-weight:600}
+.parcel-panel input,.parcel-panel textarea{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid #ffffff3b;border-radius:4px}
+.parcel-panel textarea{resize:vertical;min-height:100px}
+.parcel-panel input[type=file]{padding:10px}
+.parcel-panel button:not(.button){padding:9px 13px;border:1px solid #ffffff3b;border-radius:4px;background:var(--bg);color:var(--accent)}
+.parcel-panel .button{justify-self:start}
+.parcel-panel button:disabled{opacity:.55}
+.parcel-output{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.parcel-output label{margin-bottom:8px}
+.parcel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.parcel-note,.parcel-status{font-size:14px;color:#b6bcae;line-height:1.6}
+.parcel-panel form .parcel-note{margin:0}
+.parcel-status:empty{display:none}
+.parcel-files{list-style:none;padding:0}
+.parcel-files li{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.parcel-files span{overflow-wrap:anywhere}
+.parcel-files button{flex-shrink:0}
+@media(max-width:720px){.parcel-panels{grid-template-columns:1fr}}
