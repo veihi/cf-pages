@@ -68,8 +68,10 @@ export async function onRequest({ request, env }) {
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } });
   }
+  const url = new URL(request.url);
+  if (url.hostname.endsWith('.pages.dev')) return fail('请使用 veihi.uk 存取内容。', 403);
   const origin = request.headers.get('Origin');
-  if (origin && origin !== new URL(request.url).origin) return fail('请求来源无效。', 403);
+  if (origin && origin !== url.origin) return fail('请求来源无效。', 403);
   const bucket = env.PARCELS;
   if (!bucket) return fail('取件服务尚未配置。', 503);
   const type = request.headers.get('Content-Type') || '';
