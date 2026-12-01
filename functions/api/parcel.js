@@ -44,7 +44,7 @@ async function storeParcel(bucket, form) {
   const text = textPart ? new TextDecoder('utf-8', { ignoreBOM: true }).decode(await textPart.arrayBuffer()) : '';
   const token = hex(crypto.getRandomValues(new Uint8Array(16)));
   const key = await parcelKey(token);
-  const expiresAt = Date.now() + 24 * 60 * 60 * 1000;
+  const expiresAt = Date.now() + 60 * 60 * 1000;
   const entries = files.map((file, index) => ({
     index, name: file.name.replace(/[\u0000-\u001f\u007f/\\]/g, '_').slice(0, 180) || '附件',
     size: file.size,
