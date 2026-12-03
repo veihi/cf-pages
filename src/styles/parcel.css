@@ -27,3 +27,19 @@
 @media(max-width:720px){.parcel-panels{grid-template-columns:1fr}}
 
 .parcel-heading .parcel-benefits{margin:-20px 0 32px;color:var(--text);font-size:clamp(14px,2.4vw,16px)}
+.parcel-promo {
+  display: none;
+}
+.parcel-promo a { display: block; }
+.parcel-promo img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; }
+.parcel-promo span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+@media (min-width: 1440px) {
+  .parcel-page { position: relative; }
+  .parcel-promo {
+    display: block;
+    position: absolute;
+    top: 160px;
+    right: calc(100% + 20px);
+    width: min(150px, calc((100vw - 1120px) / 2 - 40px));
+  }
+}
