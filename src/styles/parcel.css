@@ -1,5 +1,5 @@
 .parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(20px,3vw,26px) 0 12px}
-.parcel-heading{margin-bottom:clamp(24px,min(3vw,4.3vh),40px)}
+.parcel-heading{margin-bottom:clamp(24px,min(3vw,4.3vh),40px);text-align:center}
 .parcel-heading h1{font-size:clamp(27px,4vw,44px);letter-spacing:-.035em;line-height:1.25;margin:0;text-wrap:balance}
 .parcel-heading h1 em{color:var(--accent);font-style:normal;white-space:nowrap}
 .parcel-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -19,9 +19,8 @@
 .parcel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .parcel-note,.parcel-status{font-size:14px;color:var(--muted);line-height:1.6}
 .parcel-page>.parcel-note{margin:12px 0 0}
-.parcel-guide{display:grid;gap:6px;margin-top:clamp(16px,3vh,32px);color:var(--muted);line-height:1.5}
-.parcel-guide p{margin:0}
-.parcel-benefits{color:var(--text);font-size:clamp(14px,2.4vw,16px)}
+.parcel-guide{margin:clamp(16px,3vh,32px) 0 0;color:var(--muted);line-height:1.5}
+.parcel-benefits{margin:0;padding-top:6px;color:var(--text);font-size:clamp(14px,2.4vw,16px);line-height:1.5;text-align:center}
 .parcel-panel form .parcel-note{margin:0}
 .parcel-status:empty{display:none}
 .parcel-files{list-style:none;padding:0}
@@ -64,6 +63,12 @@
 .promo-controls button[data-promo-pause] { padding: 0 8px; font-size: 12px; }
 .support-page img { width: min(100%, 320px); height: auto; margin-top: 24px; border-radius: 8px; }
 @media (min-width: 1640px) and (min-height: 600px) {
+  .parcel-page {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--site-header-height));
+  }
+  .parcel-benefits { margin-top: auto; }
   .parcel-promo {
     position: fixed;
     left: 20px;
