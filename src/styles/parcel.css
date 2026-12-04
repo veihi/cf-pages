@@ -11,6 +11,9 @@
 .parcel-panel input,.parcel-panel textarea{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid #b7c1b4;border-radius:4px}
 .parcel-panel textarea{resize:vertical;min-height:100px}
 .parcel-panel input[type=file]{padding:10px}
+.parcel-file-fields{display:grid;gap:10px;min-inline-size:0;margin:0;padding:0;border:0}
+.parcel-file-fields legend{margin:0 0 10px;padding:0;font-size:14px;font-weight:600}
+.parcel-file-picker{justify-self:start}
 .parcel-panel button:not(.button){padding:9px 13px;border:1px solid #b7c1b4;border-radius:4px;background:var(--bg);color:var(--accent)}
 .parcel-panel .button{justify-self:start}
 .parcel-panel button:disabled{opacity:.55}
@@ -26,6 +29,9 @@
 .parcel-files li{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
 .parcel-files span{overflow-wrap:anywhere}
 .parcel-files button{flex-shrink:0}
+.parcel-selected-files{display:grid;gap:6px;margin:0}
+.parcel-selected-files li{margin:0}
+.parcel-selected-files button{min-width:36px}
 @media(max-width:720px){.parcel-panels{grid-template-columns:1fr}}
 
 .parcel-promo { width: min(100%, 220px); margin-top: 24px; }

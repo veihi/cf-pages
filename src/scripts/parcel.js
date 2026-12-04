@@ -19,6 +19,16 @@ function readToken(value) {
   return tokenPattern.test(input) ? input : input.match(/#parcel=([a-f0-9]{32})$/)?.[1];
 }
 
+function validateFiles(files, textSize = 0) {
+  if (files.length > limits.count) throw new Error(`最多添加 ${limits.count} 个文件。`);
+  if (files.some(file => file.size > limits.file)) {
+    throw new Error(`单个文件不能超过 ${limits.file / MiB} MiB。`);
+  }
+  if (textSize + files.reduce((total, file) => total + file.size, 0) > limits.total) {
+    throw new Error(`文本和文件合计不能超过 ${limits.total / MiB} MiB。`);
+  }
+}
+
 function initParcel() {
   const root = document.querySelector('[data-parcel]');
   if (!root || root.dataset.ready) return;
@@ -32,6 +42,54 @@ function initParcel() {
   const receivedText = get('#received-text');
   const depositStatus = get('[data-deposit-status]');
   const pickupStatus = get('[data-pickup-status]');
+  const fileFields = get('[data-file-fields]');
+  const fileInput = get('#parcel-files');
+  const filePicker = get('[data-file-picker]');
+  const fileList = get('[data-selected-files]');
+  let selectedFiles = [];
+
+  function renderSelectedFiles() {
+    const rows = selectedFiles.map((file, index) => {
+      const row = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = file.name;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', '移除 ' + file.name);
+      remove.addEventListener('click', () => {
+        selectedFiles.splice(index, 1);
+        renderSelectedFiles();
+        const nextRow = fileList.children[Math.min(index, selectedFiles.length - 1)];
+        (nextRow?.querySelector('button') ?? filePicker).focus();
+        depositStatus.textContent = '';
+      });
+      row.append(name, remove);
+      return row;
+    });
+    fileList.replaceChildren(...rows);
+    fileList.hidden = !rows.length;
+    filePicker.textContent = rows.length ? '继续添加文件' : '选择文件';
+  }
+
+  filePicker.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const addedFiles = Array.from(fileInput.files);
+    fileInput.value = '';
+    if (!addedFiles.length || fileFields.disabled) return;
+    const nextFiles = [...selectedFiles, ...addedFiles];
+    try {
+      validateFiles(nextFiles);
+    } catch (error) {
+      depositStatus.textContent = error.message;
+      return;
+    }
+    selectedFiles = nextFiles;
+    renderSelectedFiles();
+    depositStatus.textContent = '';
+  });
+  fileInput.hidden = true;
+  filePicker.hidden = false;
 
   function bindForm(form, status, busy, action) {
     const submit = form.querySelector('button[type=submit]');
@@ -54,20 +112,23 @@ function initParcel() {
   bindForm(deposit, depositStatus, '正在存入…', async () => {
     const data = new FormData();
     const text = get('#parcel-text').value;
-    const files = Array.from(get('#parcel-files').files);
     const textSize = new TextEncoder().encode(text).length;
-    if (!text && !files.length) throw new Error('请填写文本或添加文件。');
-    if (textSize > limits.text || files.length > limits.count ||
-        files.some(file => file.size > limits.file) ||
-        textSize + files.reduce((total, file) => total + file.size, 0) > limits.total) {
-      throw new Error('超出大小或数量限制。');
-    }
+    if (!text && !selectedFiles.length) throw new Error('请填写文本或添加文件。');
+    if (textSize > limits.text) throw new Error(`文本不能超过 ${limits.text / MiB} MiB。`);
+    validateFiles(selectedFiles, textSize);
     if (text) data.set('text', new Blob([text], { type: 'text/plain' }), 'text.txt');
-    for (const file of files) data.append('files', file);
-    const result = await (await request(data)).json();
-    code.value = result.token;
-    get('[data-deadline]').textContent = '有效至 ' + new Date(result.expiresAt).toLocaleString('zh-CN');
-    get('[data-created]').hidden = false;
+    for (const file of selectedFiles) data.append('files', file);
+    fileFields.disabled = true;
+    try {
+      const result = await (await request(data)).json();
+      code.value = result.token;
+      get('[data-deadline]').textContent = '有效至 ' + new Date(result.expiresAt).toLocaleString('zh-CN');
+      get('[data-created]').hidden = false;
+      selectedFiles = [];
+      renderSelectedFiles();
+    } finally {
+      fileFields.disabled = false;
+    }
   });
 
   bindForm(pickup, pickupStatus, '正在查找…', async () => {
