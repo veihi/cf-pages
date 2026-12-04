@@ -1,5 +1,5 @@
-.parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(44px,7vw,100px) 0}
-.parcel-heading h1{font-size:clamp(30px,5.6vw,68px);letter-spacing:-.06em;line-height:1.15;margin:0}
+.parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(36px,5vw,72px) 0}
+.parcel-heading h1{font-size:clamp(27px,4vw,48px);letter-spacing:-.035em;line-height:1.25;margin:0}
 .parcel-heading h1 em{color:var(--accent);font-style:normal;white-space:nowrap}
 .parcel-heading p{color:var(--muted);margin:20px 0 36px}
 .parcel-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -27,19 +27,44 @@
 @media(max-width:720px){.parcel-panels{grid-template-columns:1fr}}
 
 .parcel-heading .parcel-benefits{margin:-20px 0 32px;color:var(--text);font-size:clamp(14px,2.4vw,16px)}
-.parcel-promo {
-  display: none;
+.parcel-promo { width: min(100%, 220px); margin-top: 24px; }
+.promo-cards { display: grid; gap: 8px; }
+.promo-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 70px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f4f7f2;
 }
-.parcel-promo a { display: block; }
-.parcel-promo img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; }
-.parcel-promo span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
-@media (min-width: 1440px) {
-  .parcel-page { position: relative; }
+.promo-card:hover { border-color: var(--accent); }
+.promo-card img, .promo-heart { flex: none; width: 44px; height: 44px; border-radius: 6px; }
+.promo-card img { object-fit: cover; }
+.promo-card strong, .promo-card small { display: block; }
+.promo-card strong { font-size: 14px; }
+.promo-card small { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.promo-card-support { background: #faf5f7; }
+.promo-heart { display: grid; place-items: center; background: #f3e4eb; color: #8a3f5b; font-size: 24px; }
+.promo-controls { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.promo-controls button { border: 0; background: transparent; color: var(--muted); min-height: 32px; }
+.promo-controls button[data-promo-go] { width: 32px; display: grid; place-items: center; }
+.promo-controls button[data-promo-go]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid #899486;
+  border-radius: 50%;
+}
+.promo-controls button[aria-current]::before { background: var(--accent); border-color: var(--accent); }
+.promo-controls button[data-promo-pause] { padding: 0 8px; font-size: 12px; }
+.support-page img { width: min(100%, 320px); height: auto; margin-top: 24px; border-radius: 8px; }
+@media (min-width: 1640px) and (min-height: 600px) {
   .parcel-promo {
-    display: block;
-    position: absolute;
-    top: 160px;
-    right: calc(100% + 20px);
-    width: min(150px, calc((100vw - 1120px) / 2 - 40px));
+    position: fixed;
+    left: 20px;
+    bottom: 22px;
+    margin: 0;
   }
 }
