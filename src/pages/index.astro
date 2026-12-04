@@ -12,8 +12,12 @@ import Shell from '../layouts/Shell.astro';
         <form data-deposit method="post" action="/api/parcel" enctype="multipart/form-data">
           <label for="parcel-text">文本</label>
           <textarea id="parcel-text" name="text" rows="5" placeholder="粘贴要传递的文本"></textarea>
-          <label for="parcel-files">文件</label>
-          <input id="parcel-files" name="files" type="file" multiple aria-describedby="parcel-limit" />
+          <fieldset class="parcel-file-fields" data-file-fields>
+            <legend>文件</legend>
+            <input id="parcel-files" name="files" type="file" multiple aria-label="文件" aria-describedby="parcel-limit" />
+            <button type="button" class="parcel-file-picker" data-file-picker aria-describedby="parcel-limit" hidden>选择文件</button>
+            <ul class="parcel-files parcel-selected-files" data-selected-files role="list" aria-label="待上传文件" hidden></ul>
+          </fieldset>
           <p id="parcel-limit" class="parcel-note">文本 1 MiB，最多 5 个文件，单个 10 MiB，合计 20 MiB。</p>
           <button type="submit" class="button button-primary">生成取件码</button>
         </form>
