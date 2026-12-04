@@ -7,7 +7,7 @@ const links = [
 ];
 ---
 <Shell title="TMT 年末活动" description="查看 TMT 2026 年末限时活动、购物赠品和店铺入口。">
-  <article class="article-shell" id="top">
+  <article class="article-shell tmt-page" id="top">
     <a class="article-back" href="/">← 返回在线剪贴板</a>
     <header class="article-header">
       <p class="eyebrow">品牌推广 · 18+</p>
@@ -16,7 +16,7 @@ const links = [
     </header>
     <div class="prose">
       <p>TMT 年末活动一共有三场限时抢购，还有赠品、转盘抽奖和指定商品两件九折。挑好想要的款式，就可以进店看看。</p>
-      <ul>
+      <ul class="tmt-links" role="list">
         {links.map(([label, url]) => <li><a href={url} rel="sponsored noopener noreferrer" target="_blank">{label}</a></li>)}
       </ul>
       <h2>活动安排</h2>

@@ -1,12 +1,13 @@
-.parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(36px,5vw,72px) 0}
-.parcel-heading h1{font-size:clamp(27px,4vw,48px);letter-spacing:-.035em;line-height:1.25;margin:0}
+.parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(20px,3vw,26px) 0 12px}
+.parcel-heading h1{font-size:clamp(27px,4vw,44px);letter-spacing:-.035em;line-height:1.25;margin:0;text-wrap:balance}
 .parcel-heading h1 em{color:var(--accent);font-style:normal;white-space:nowrap}
-.parcel-heading p{color:var(--muted);margin:20px 0 36px}
+.parcel-heading p{color:var(--muted);margin:12px 0 8px}
+.parcel-heading .parcel-benefits{margin:0 0 20px;color:var(--text);font-size:clamp(14px,2.4vw,16px)}
 .parcel-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.parcel-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,32px)}
-.parcel-panel h2{margin:0 0 22px;font-size:26px}
+.parcel-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,2.5vw,22px)}
+.parcel-panel h2{margin:0 0 12px;font-size:26px}
 .parcel-panel form,.parcel-output,.parcel-output label,.parcel-panel label{display:block}
-.parcel-panel form{display:grid;gap:12px}
+.parcel-panel form{display:grid;gap:10px}
 .parcel-panel label{font-size:14px;font-weight:600}
 .parcel-panel input,.parcel-panel textarea{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid #b7c1b4;border-radius:4px}
 .parcel-panel textarea{resize:vertical;min-height:100px}
@@ -18,6 +19,7 @@
 .parcel-output label{margin-bottom:8px}
 .parcel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .parcel-note,.parcel-status{font-size:14px;color:var(--muted);line-height:1.6}
+.parcel-page>.parcel-note{margin:12px 0 0}
 .parcel-panel form .parcel-note{margin:0}
 .parcel-status:empty{display:none}
 .parcel-files{list-style:none;padding:0}
@@ -26,7 +28,6 @@
 .parcel-files button{flex-shrink:0}
 @media(max-width:720px){.parcel-panels{grid-template-columns:1fr}}
 
-.parcel-heading .parcel-benefits{margin:-20px 0 32px;color:var(--text);font-size:clamp(14px,2.4vw,16px)}
 .parcel-promo { width: min(100%, 220px); margin-top: 24px; }
 .promo-cards { display: grid; gap: 8px; }
 .promo-card {

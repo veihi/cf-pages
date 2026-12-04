@@ -13,7 +13,7 @@ import Shell from '../layouts/Shell.astro';
         <h2 id="deposit-title">存入</h2>
         <form data-deposit method="post" action="/api/parcel" enctype="multipart/form-data">
           <label for="parcel-text">文本</label>
-          <textarea id="parcel-text" name="text" rows="7" placeholder="粘贴要传递的文本"></textarea>
+          <textarea id="parcel-text" name="text" rows="5" placeholder="粘贴要传递的文本"></textarea>
           <label for="parcel-files">文件</label>
           <input id="parcel-files" name="files" type="file" multiple aria-describedby="parcel-limit" />
           <p id="parcel-limit" class="parcel-note">文本 1 MiB，最多 5 个文件，单个 10 MiB，合计 20 MiB。</p>
