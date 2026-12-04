@@ -1,7 +1,8 @@
 .parcel-page{width:min(1120px,88%);margin:0 auto;padding:clamp(20px,3vw,26px) 0 12px}
-.parcel-heading{margin-bottom:clamp(24px,min(5vw,7.2vh),68px);text-align:center}
+.parcel-heading{margin-bottom:clamp(16px,min(3vw,3.6vh),34px);text-align:center}
 .parcel-heading h1{font-size:clamp(27px,4vw,44px);letter-spacing:-.035em;line-height:1.25;margin:0;text-wrap:balance}
 .parcel-heading h1 em{color:var(--accent);font-style:normal;white-space:nowrap}
+.parcel-heading p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.55;text-wrap:pretty}
 .parcel-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .parcel-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,2.5vw,22px)}
 .parcel-panel h2{margin:0 0 12px;font-size:26px}
