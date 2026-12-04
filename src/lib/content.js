@@ -22,6 +22,6 @@ export const posts = fs.readdirSync(path.join(root, '_posts')).filter(f => f.end
 }).filter(p => p.published !== false && p.date <= new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' })).sort((a, b) => b.date.localeCompare(a.date));
 
 export const socialLinks = [
-  { label: 'BILIBILI', url: 'https://space.bilibili.com/631367902' },
+  { label: 'B站', url: 'https://space.bilibili.com/631367902' },
   { label: '抖音', url: 'https://v.douyin.com/Ua_1nyBq3UI/' },
 ];
