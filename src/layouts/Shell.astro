@@ -41,6 +41,6 @@ const player = fs.readFileSync('_includes/music-player.html', 'utf8')
     </footer>
     <Fragment set:html={player} />
     <script id="site-contact" type="application/json" set:html={JSON.stringify({ email: site.email }).replace(/</g, '\\u003c')} />
-    <script>import '../scripts/navigation.js'; import '../scripts/experience.js'; import '../scripts/parcel.js';</script>
+    <script>import '../scripts/navigation.js'; import '../scripts/experience.js'; import '../scripts/parcel.js'; import '../scripts/promo.js';</script>
   </body>
 </html>
