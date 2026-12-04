@@ -20,6 +20,7 @@ const player = fs.readFileSync('_includes/music-player.html', 'utf8')
     <meta name="theme-color" content="#ffffff" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {canonical === '/' && <meta name="baidu-site-verification" content="codeva-L02HwUwauV" />}
     <link rel="canonical" href={new URL(canonical, site.url)} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
