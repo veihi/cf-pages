@@ -25,9 +25,21 @@ for (const post of posts) {
 }
 const playlist = html.match(/<script id="music-playlist" type="application\/json">([\s\S]*?)<\/script>/);
 assert.deepEqual(JSON.parse(playlist[1]), music, 'Playlist differs from existing YAML');
-const contact = html.match(/<script id="site-contact" type="application\/json">([\s\S]*?)<\/script>/);
-assert.deepEqual(JSON.parse(contact[1]), { email: site.email }, 'Configured public contact email differs');
-assert.equal((html.match(/data-contact-email/g) || []).length, 3, 'Contact links must all support partial navigation');
+const recipient = process.env.VEIHI_CONTACT_RECIPIENT?.trim() || site.email;
+for (const [page, output, linkCount, displayCount] of [
+  ['首页', home, 1, 0],
+  ['文章档案', html, 3, 1],
+  ['捐助鸣谢', fs.readFileSync('dist/thanks.html', 'utf8'), 2, 1],
+]) {
+  const contact = output.match(/<script id="site-contact" type="application\/json">([\s\S]*?)<\/script>/);
+  assert.deepEqual(JSON.parse(contact[1]), { email: site.email, recipient });
+  const links = output.match(/<a\b[^>]*\bdata-contact-email(?=[\s>])[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  assert.equal(links.length, linkCount, `Missing contact links on ${page}`);
+  assert.ok(links.every(link => link.includes(`href="mailto:${recipient}"`)), `Contact recipient differs on ${page}`);
+  const displayLinks = links.filter(link => link.includes('data-contact-display'));
+  assert.equal(displayLinks.length, displayCount, `Missing contact display address on ${page}`);
+  assert.ok(displayLinks.every(link => link.endsWith(`>${site.email}</a>`)), `Contact display address differs on ${page}`);
+}
 assert.equal(fs.readFileSync('dist/_redirects', 'utf8'), fs.readFileSync('_redirects', 'utf8'));
 assert.ok(fs.existsSync('dist/assets/ganyu.jpg'));
 assert.ok(fs.existsSync('dist/feed.xml'));

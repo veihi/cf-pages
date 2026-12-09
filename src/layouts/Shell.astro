@@ -1,6 +1,6 @@
 ---
 import fs from 'node:fs';
-import { site, music, socialLinks } from '../lib/content.js';
+import { site, music, socialLinks, contact } from '../lib/content.js';
 import '../styles/global.css';
 import '../styles/parcel.css';
 const { title, description = site.description, canonical = Astro.url.pathname, titleSuffix = site.title } = Astro.props;
@@ -41,13 +41,13 @@ const player = fs.readFileSync('_includes/music-player.html', 'utf8')
           {socialLinks.map(link => (
             <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
           ))}
-          <a class="nav-contact" data-contact-email href={`mailto:${site.email}`}>聊聊合作 <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" data-contact-email href={`mailto:${contact.recipient}`}>聊聊合作 <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
     </div>
     <main id="swup"><slot /></main>
     <Fragment set:html={player} />
-    <script id="site-contact" type="application/json" set:html={JSON.stringify({ email: site.email }).replace(/</g, '\\u003c')} />
+    <script id="site-contact" type="application/json" set:html={JSON.stringify(contact).replace(/</g, '\\u003c')} />
     <script>import '../scripts/navigation.js'; import '../scripts/experience.js'; import '../scripts/parcel.js'; import '../scripts/promo.js';</script>
   </body>
 </html>

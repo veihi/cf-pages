@@ -1,7 +1,7 @@
 ---
 import { parse } from 'yaml';
 import Shell from '../layouts/Shell.astro';
-import { site } from '../lib/content.js';
+import { contact } from '../lib/content.js';
 import supporterNames from '../../_data/supporters.yml?raw';
 
 const supporters = parse(supporterNames) ?? [];
@@ -22,7 +22,7 @@ const supporters = parse(supporterNames) ?? [];
         <p>目前还没有公开署名。</p>
       )}
       <h2>如何署名</h2>
-      <p>如果你愿意公开署名，捐助后请<a data-contact-email href={`mailto:${site.email}`}>发邮件</a>告诉我希望展示的昵称、付款时间和金额。核对到账后，这里只展示你同意公开的昵称。</p>
+      <p>如果你愿意公开署名，捐助后请发邮件到 <a data-contact-email data-contact-display href={`mailto:${contact.recipient}`}>{contact.email}</a>，告诉我希望展示的昵称、付款时间和金额。核对到账后，这里只展示你同意公开的昵称。</p>
       <p>想更改或撤下署名，也可以通过同一邮箱联系。</p>
     </div>
   </article>
