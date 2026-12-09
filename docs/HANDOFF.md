@@ -27,7 +27,7 @@ PR #16 已合并并通过 Cloudflare Pages 生产部署（代码提交 `e5cd950`
 
 Cloudflare 会将 HTML 里的邮箱改写为 `/cdn-cgi/l/email-protection#...`，初次载入后由其脚本解码。但局部导航插入的 HTML 不会重新运行该脚本，因此曾出现从文章返回首页后联系入口跳到 Email Protection 提示页的问题。
 
-`src/scripts/contact.js` 在初始载入和每次 `music:navigation` 后，从布局里的 `application/json` 读取 `_config.yml` 配置的公开联系邮箱，恢复带 `data-contact-email` 标记的链接及邮箱文字。Cloudflare 不改写 script/JSON 内容，站点的邮箱保护设置保持原样。回归检查应覆盖首次载入、文章返回首页、前进/后退及页眉和文章档案合作区的邮箱入口。
+`_config.yml` 的 `email` 用于页面展示。Cloudflare Pages 的构建变量 `VEIHI_CONTACT_RECIPIENT` 指定邮件链接的实际收件人，缺省时使用展示地址。`src/scripts/contact.js` 在初始载入和每次 `music:navigation` 后读取布局里的 `application/json`，分别恢复带标记的链接和展示地址。Cloudflare 不改写 script/JSON 内容。回归检查应覆盖首次载入、前进和后退，以及页眉、文章档案和鸣谢页的邮箱入口。
 
 更新：2026-11-19。依据此前与用户的博客开发会话，并对当前 `main` 的关键文件进行了有限核对。**本文件不替代代码审查**。
 

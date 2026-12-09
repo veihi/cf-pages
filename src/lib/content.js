@@ -5,6 +5,7 @@ import { marked } from 'marked';
 
 const root = process.cwd();
 export const site = parse(fs.readFileSync(path.join(root, '_config.yml'), 'utf8'));
+export const contact = { email: site.email, recipient: process.env.VEIHI_CONTACT_RECIPIENT?.trim() || site.email };
 export const music = parse(fs.readFileSync(path.join(root, '_data/music.yml'), 'utf8'));
 export const categoryNames = { review: '记录与发现', guide: '使用指南', test: '实验室' };
 
