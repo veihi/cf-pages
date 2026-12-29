@@ -45,16 +45,24 @@
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #f4f7f2;
 }
-.promo-card:hover { border-color: var(--accent); }
-.promo-card img, .promo-heart { flex: none; width: 44px; height: 44px; border-radius: 6px; }
-.promo-card img { object-fit: cover; }
+a.promo-card:hover { border-color: var(--accent); }
 .promo-card strong, .promo-card small { display: block; }
 .promo-card strong { font-size: 14px; }
 .promo-card small { color: var(--muted); font-size: 12px; margin-top: 4px; }
 .promo-card-support { background: #faf5f7; }
-.promo-heart { display: grid; place-items: center; background: #f3e4eb; color: #8a3f5b; font-size: 24px; }
+.promo-heart { flex: none; width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; background: #f3e4eb; color: #8a3f5b; font-size: 24px; }
+.promo-card-vacancy { justify-content: center; background: var(--bg); color: var(--accent); text-align: center; }
+.promo-card-vacancy strong { font-size: 20px; font-weight: 800; letter-spacing: .05em; }
+.promo-card-vacancy::before, .promo-card-vacancy::after {
+  content: "";
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .4;
+  transform: rotate(-50deg);
+}
 .promo-controls { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
 .promo-controls button { border: 0; background: transparent; color: var(--muted); min-height: 32px; }
 .promo-controls button[data-promo-go] { width: 32px; display: grid; place-items: center; }
